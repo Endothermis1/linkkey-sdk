@@ -33,4 +33,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node -e "import('./dist/index.js').then(m => { const lk = new m.Linkkey({ apiKey: 'lk_live_x' }); if (typeof lk.findPeople !== 'function' || Object.keys(m.OPERATIONS).length !== 80) process.exit(1); console.log('ok', m.VERSION); })"
+      - run: |
+          node -e "import('./dist/index.js').then(m => { const lk = new m.Linkkey({ apiKey: 'lk_live_x' }); if (typeof lk.findPeople !== 'function' || Object.keys(m.OPERATIONS).length !== 80) process.exit(1); console.log('ok', m.VERSION); })"
