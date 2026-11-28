@@ -1,0 +1,54 @@
+{
+  "name": "linkkey",
+  "version": "0.1.0",
+  "description": "Official TypeScript SDK for Linkkey: one API key that acts as one LinkedIn account, for agents and apps.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Endothermis1/linkkey-sdk.git"
+  },
+  "homepage": "https://github.com/Endothermis1/linkkey-sdk#readme",
+  "bugs": "https://github.com/Endothermis1/linkkey-sdk/issues",
+  "keywords": [
+    "linkedin",
+    "api",
+    "sdk",
+    "mcp",
+    "agents",
+    "unipile"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "generate": "node --disable-warning=ExperimentalWarning scripts/generate.ts && node --disable-warning=ExperimentalWarning scripts/reference.ts",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.ts",
+    "test:integration": "node --disable-warning=ExperimentalWarning --test test/integration/*.test.ts",
+    "check": "npm run generate && git diff --exit-code src/generated docs && npm run typecheck && npm test && npm run build",
+    "reference": "node --disable-warning=ExperimentalWarning scripts/reference.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3"
+  }
+}
